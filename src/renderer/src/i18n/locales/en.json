@@ -986,7 +986,7 @@
         "administratorScope": "Permissions for the Orca app. Existing terminals may differ.",
         "administratorDialogScope": "This changes permissions for the whole app. SSH and WSL keep their own permissions.",
         "closeLocalSessions": "Save your work, close all local terminal sessions, then exit Orca.",
-        "launchStandard": "Open Orca normally from the Windows Start menu.",
+        "launchStandard": "Open Dorsal normally from the Windows Start menu.",
         "launchAdministrator": "In the Windows Start menu, right-click Orca and choose Run as administrator. Approve the Windows prompt using your usual account.",
         "retainedTerminalPermissions": "If new terminals still use the previous permissions, open Manage Sessions and choose Restart daemon. This closes local terminals and their running commands.",
         "administratorDocumentation": "Read the guide",
@@ -995,7 +995,7 @@
         "restartingAdministrator": "Restarting…",
         "administratorSearchDescription": "See Orca’s Windows permissions or restart with administrator approval.",
         "10aafff216": "Open manage sessions",
-        "confirmOrcaAdministratorRestart": "Restart Orca as administrator?",
+        "confirmOrcaAdministratorRestart": "Restart Dorsal as administrator?",
         "administratorRestartSummary": "Local terminals and agents will close. Windows will ask you to approve.",
         "orcaCouldNotRestart": "Orca couldn’t restart.",
         "manualAdministratorSteps": "Manual steps",
@@ -2126,7 +2126,7 @@
       "reducedEffects": "Off while Reduce Visual Effects or the system Reduce Transparency setting is on.",
       "needsOpacity": "Lower Background Opacity below 1 to see the desktop through terminals.",
       "linuxCompositor": "Your compositor decides whether to blur it. Requires restart.",
-      "restartDescription": "Restart Orca to apply the window material change.",
+      "restartDescription": "Restart Dorsal to apply the window material change.",
       "keywords": {
         "acrylic": "acrylic"
       },
@@ -2985,10 +2985,10 @@
     "copy": "Copy",
     "selectAll": "Select All",
     "quitAndStopAllSessions": "Quit Completely...",
-    "quitAndStopAllSessionsTooltip": "Also stops every terminal session, including running agents. Plain Quit keeps them running so Orca reattaches on next launch.",
-    "about": "About Orca",
+    "quitAndStopAllSessionsTooltip": "Also stops every terminal session, including running agents. Plain Quit keeps them running so Dorsal reattaches on next launch.",
+    "about": "About Dorsal",
     "cut": "Cut",
-    "hide": "Hide Orca",
+    "hide": "Hide Dorsal",
     "hideOthers": "Hide Others",
     "minimize": "Minimize",
     "redo": "Redo",
@@ -2999,12 +2999,12 @@
     "zoom": "Zoom"
   },
   "tray": {
-    "openOrca": "Open Orca",
+    "openOrca": "Open Dorsal",
     "quit": "Quit",
     "minimizeNotice": {
-      "body": "Orca is still running in the system tray"
+      "body": "Dorsal is still running in the system tray"
     },
-    "activityWaiting": "Orca - activity waiting",
+    "activityWaiting": "Dorsal - activity waiting",
     "activityWaitingSuffix": "activity waiting"
   },
   "worktreeJumpPalette": {
@@ -3089,7 +3089,7 @@
       "df1d56bf87": "The workspace shell hit an error.",
       "9e0b441a91": "Toggle right sidebar",
       "e81217c1b7": "Hide App Name",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "Dorsal",
       "8b0b8eb54f": "Application menu",
       "caea5b51b9": "Restart now",
       "0a9e810705": "Changes won't be saved until restart. Your previous tabs are safe on disk.",
@@ -6761,7 +6761,7 @@
             "bbcd9b7b85": "Collapse workspace",
             "c4a8968bdd": "Expand workspace",
             "b10695d6ce": "Kill session",
-            "288a4dd177": "Orca",
+            "288a4dd177": "Dorsal",
             "53dd5560ae": "Collapse Orca",
             "e419d27083": "Expand Orca",
             "41ae4fa725": "Killing…",
@@ -8647,7 +8647,7 @@
           "selectedProjects_other": "{{count}} projects"
         },
         "SidebarSettingsHelpMenu": {
-          "ad3d3ed7f1": "Restart Orca",
+          "ad3d3ed7f1": "Restart Dorsal",
           "29c56f30ee": "Check for Updates",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
@@ -9399,7 +9399,7 @@
           "loopbackBlocked": "Enable the SSH tunnel override or create a new link using the other host’s Tailscale or LAN address.",
           "sshConfigPickerLoadFailed": "Failed to read ~/.ssh/config.",
           "sshConfigPickerResolveFailed": "Failed to resolve that SSH config host.",
-          "sshConfigPickerRestartRequired": "Restart Orca to finish applying the SSH config picker update.",
+          "sshConfigPickerRestartRequired": "Restart Dorsal to finish applying the SSH config picker update.",
           "sshConfigPickerFilled": "Filled from {{value0}}. Review and Save.",
           "sshConfigPickerTitle": "Choose from ~/.ssh/config",
           "sshConfigPickerImportDescription": "Pick a host to fill the form, or add every new host to Orca’s host list.",
@@ -9759,7 +9759,7 @@
         "MacFolderAccessFixDialog": {
           "stepAllow": "Allow Orca under Files and Folders",
           "openSystemSettings": "Open System Settings",
-          "stepRestart": "Restart Orca’s terminal service",
+          "stepRestart": "Restart Dorsal’s terminal service",
           "restartConsequence": "Open terminals and agents will restart.",
           "restarting": "Restarting…",
           "restart": "Restart",

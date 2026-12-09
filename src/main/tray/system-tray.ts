@@ -95,7 +95,7 @@ function applyTrayImage(): void {
         tray.setToolTip(
           devIndicator
             ? `${baseTooltip()} - ${translateMain('tray.activityWaitingSuffix', 'activity waiting')}`
-            : translateMain('tray.activityWaiting', 'Orca - activity waiting')
+            : translateMain('tray.activityWaiting', 'Dorsal - activity waiting')
         )
         return
       } catch (error) {
@@ -273,7 +273,7 @@ function buildTrayMenu(opts: SystemTrayOptions): TrayMenuItem[] {
       : []),
     {
       id: 'open',
-      label: translateMain('tray.openOrca', 'Open Orca'),
+      label: translateMain('tray.openOrca', 'Open Dorsal'),
       click: safeMenuAction(() => opts.onOpen())
     },
     { type: 'separator' },
