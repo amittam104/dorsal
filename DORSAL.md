@@ -1,0 +1,38 @@
+# Dorsal
+
+Personal fork of [Orca](https://github.com/stablyai/orca) (MIT). Remotes: `origin` = amittam104/dorsal, `upstream` = stablyai/orca.
+
+## Run
+
+```bash
+fnm use 24          # Node 24; pnpm and Bun versions: see docs/development.md
+pnpm install
+pnpm dev            # launches "Dorsal Dev"
+# Slow GitHub downloads? Fetch Electron from a mirror (checksums still verified):
+# ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ pnpm dev
+```
+
+Profiles live in `~/Library/Application Support/dorsal-dev` (main checkout) or `dorsal-dev-wt/<worktree>` (linked worktrees). The official Orca app keeps `~/Library/Application Support/orca` and is untouched.
+
+## Sync upstream
+
+```bash
+git fetch upstream
+git rebase upstream/main     # or: git merge upstream/main
+pnpm install
+```
+
+Conflicts, if any, are limited to the lines listed below.
+
+## Fork-specific changes
+
+| Where                                                                                   | Change                                                                                                                 |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `src/main/startup/profile-startup/dev-instance-identity.ts`                             | App name `Dorsal` / `Dorsal Dev`, app user model id `com.amittam104.dorsal`                                            |
+| `config/scripts/development/instance-isolation/dev-instance-isolation.mjs`              | Dev profile dirs `dorsal-dev`, `dorsal-dev-wt`                                                                         |
+| `src/main/startup/configure-process.ts`                                                 | Fallback dev profile `dorsal-dev`                                                                                      |
+| `src/main/updater/dorsal-fork.ts` + 4 gates in `src/main/updater/lifecycle/`            | Auto-updater off (never installs official Orca). `DORSAL_ENABLE_UPDATES=1` re-enables once the fork publishes releases |
+| `src/renderer/index.html`, `src/renderer/src/app-shell/chrome/TitlebarLeftControls.tsx` | Window title and titlebar name `Dorsal`                                                                                |
+| `config/electron-builder.config.cjs`                                                    | Packaged: appId `com.amittam104.dorsal`, productName `Dorsal`, `dorsal://` scheme, publish to amittam104/dorsal        |
+
+Not changed on purpose: `src/shared/remote-runtime/protocol/` and RPC handlers (stay compatible with official Orca mobile/servers). In-app `orca://` links (connector returns, plugin/skill share links) still target the `orca` scheme, so in a packaged Dorsal they would open official Orca.
