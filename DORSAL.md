@@ -29,9 +29,10 @@ Conflicts, if any, are limited to the lines listed below. Locally, run `git conf
 `.github/workflows/dorsal-upstream-sync.yml` runs Mondays 06:00 UTC (or manually from the Actions tab):
 
 - clean merge → opens a `sync/upstream-<date>` PR into `main` (merge it with **Create a merge commit**, not squash);
-- conflicts → opens an issue listing the conflicting files; resolve locally as above.
+- conflicts → opens an issue listing the conflicting files; resolve locally as above;
+- disables every upstream workflow except `pr.yml` (PR Checks) and `node-server-tests.yml`, via the API, so no workflow files are deleted and merges stay clean. Edit the `keep` list in the workflow to change that.
 
-Setup: add a `DORSAL_SYNC_TOKEN` repo secret (fine-grained PAT on amittam104/dorsal with Contents, Pull requests, Issues and Workflows write) and enable Actions on the fork.
+Setup (done): Actions are enabled and `DORSAL_SYNC_TOKEN` holds the `gh` CLI token (repo + workflow scopes). To narrow it, replace it with a fine-grained PAT on amittam104/dorsal (Contents, Pull requests, Issues, Actions and Workflows write): `gh secret set DORSAL_SYNC_TOKEN -R amittam104/dorsal`. Re-running `gh auth login` or logging out revokes the stored token, so update the secret afterwards.
 
 Rule of thumb when resolving: keep Dorsal's UI/branding lines, take upstream's logic everywhere else. Put new Dorsal features in new files where possible so syncs stay conflict-free.
 

@@ -10,6 +10,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: write
 
 concurrency:
   group: dorsal-upstream-sync
@@ -28,6 +29,15 @@ jobs:
           ref: main
           fetch-depth: 0
           token: ${{ secrets.DORSAL_SYNC_TOKEN }}
+
+      - name: Disable upstream workflows Dorsal does not use
+        run: |
+          # Keep-list by file name; everything else upstream adds stays disabled (no file deletes, so merges never conflict).
+          keep=' dorsal-upstream-sync.yml pr.yml node-server-tests.yml '
+          gh api --paginate repos/${{ github.repository }}/actions/workflows --jq '.workflows[] | select(.state=="active") | "\(.id) \(.path)"' |
+            while read -r id path; do
+              case "$keep" in *" ${path##*/} "*) ;; *) gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$id/disable" && echo "disabled $path" ;; esac
+            done
 
       - name: Merge upstream/main
         id: merge
