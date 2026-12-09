@@ -135,7 +135,7 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
               {showConfirmation
                 ? t(
                     'settings.terminal.windows.confirmOrcaAdministratorRestart',
-                    'Restart Orca as administrator?'
+                    'Restart Dorsal as administrator?'
                   )
                 : helpLabel}
             </DialogTitle>
@@ -164,7 +164,7 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
                   {administrator
                     ? t(
                         'settings.terminal.windows.launchStandard',
-                        'Open Orca normally from the Windows Start menu.'
+                        'Open Dorsal normally from the Windows Start menu.'
                       )
                     : t(
                         'settings.terminal.windows.launchAdministrator',
